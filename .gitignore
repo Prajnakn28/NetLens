@@ -42,4 +42,4 @@ __pycache__/
 node_modules/
 MachineLearningCSV.zip
 MachineLearningCVE/*.csv
-"@ | Add-Content .gitignore
+"@ | Add-Content .gitignoreMachineLearningCSV/

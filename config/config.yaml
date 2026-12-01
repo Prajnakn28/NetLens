@@ -19,7 +19,7 @@ project:
 # Filesystem layout
 # ---------------------------------------------------------------------------
 paths:
-  raw_data_dir: "data/raw"            # put the CIC-IDS2017 CSV files here
+  raw_data_dir: "MachineLearningCSV"      # CIC-IDS2017 CSVs (searched recursively)
   processed_data_dir: "data/processed"
   demo_data_dir: "data/demo"
   model_dir: "models/trained"
@@ -213,7 +213,7 @@ risk:
     Heartbleed: 0.95
     Rare_Attack: 0.70
   # Alerts are written to the database at or above this band.
-  alert_min_band: "MEDIUM"             # LOW | MEDIUM | HIGH | CRITICAL
+  alert_min_band: "HIGH"           # LOW | MEDIUM | HIGH | CRITICAL
 
 # ---------------------------------------------------------------------------
 # Hybrid detection: behaviour (layer 2) and correlation (layer 3)
@@ -228,7 +228,7 @@ detection:
     rate_window_seconds: 10            # shorter window for rate checks
     unanswered_after_seconds: 3        # a SYN with no reply by then counts as failed
     finding_hold_seconds: 120          # flows match a finding for this long afterwards
-    alert_cooldown_seconds: 60         # one alert per ongoing pattern per interval
+    alert_cooldown_seconds: 180        # one alert per ongoing pattern per interval
     max_sources: 5000                  # memory limits
     max_attempts_per_source: 5000
     max_pending: 50000
